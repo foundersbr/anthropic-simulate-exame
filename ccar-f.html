@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulado CCAR-F</title>
+  <meta name="description" content="Simulado não oficial da prova Claude Certified Architect – Foundations (CCAR-F): 2.472 questões, 8 idiomas, 120 minutos.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="brand-mark" href="index.html" aria-label="Home">✓</a>
+      <div>
+        <div class="brand-title" data-i18n="appTitle"></div>
+        <div class="brand-sub" data-i18n="appSubtitle"></div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost home-link" href="index.html" data-i18n="allCerts"></a>
+      <div class="timer" id="timer" hidden>
+        <span class="timer-label" data-i18n="timeLeft"></span>
+        <span class="timer-value" id="timerValue" role="timer" aria-live="off">02:00:00</span>
+      </div>
+      <button type="button" class="btn btn-ghost btn-icon" id="themeToggle" aria-pressed="false"></button>
+      <label class="lang-select">
+        <span class="sr-only" data-i18n="language"></span>
+        <span aria-hidden="true" class="lang-globe">🌐</span>
+        <select id="langSelect"></select>
+      </label>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Start screen -->
+    <section class="screen" id="startScreen" hidden>
+      <div class="start-card">
+        <h1 data-i18n="introTitle"></h1>
+        <p class="lead" data-i18n="introText"></p>
+        <dl class="facts" id="facts"></dl>
+        <fieldset class="bank-choice" id="bankChoice">
+          <legend data-i18n="bankLabel"></legend>
+        </fieldset>
+        <p class="muted" data-i18n="rules"></p>
+        <div class="start-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="startBtn" data-i18n="start"></button>
+          <button type="button" class="btn btn-primary btn-lg" id="resumeBtn" data-i18n="resume" hidden></button>
+          <button type="button" class="btn btn-ghost" id="discardBtn" data-i18n="discard" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam screen -->
+    <section class="screen exam" id="examScreen" hidden>
+      <aside class="navigator" aria-labelledby="navTitle">
+        <h2 id="navTitle" data-i18n="navigator"></h2>
+        <div class="nav-progress" id="navProgress"></div>
+        <div class="nav-grid" id="navGrid"></div>
+        <ul class="legend">
+          <li><span class="dot dot-answered"></span><span data-i18n="answered"></span></li>
+          <li><span class="dot dot-flagged"></span><span data-i18n="flagged"></span></li>
+          <li><span class="dot"></span><span data-i18n="unanswered"></span></li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-block" id="finishBtn" data-i18n="finish"></button>
+      </aside>
+
+      <article class="question" id="questionPanel" aria-live="polite">
+        <div class="q-meta">
+          <span class="q-number" id="qNumber"></span>
+          <span class="badge" id="qScenario"></span>
+        </div>
+        <details class="scenario-desc">
+          <summary data-i18n="scenario"></summary>
+          <p id="qScenarioDesc"></p>
+        </details>
+        <p class="q-context" id="qContextLine"><strong data-i18n="context"></strong>: <span id="qContext"></span></p>
+        <p class="q-note" id="qFallback" data-i18n="originalEnglish" hidden></p>
+        <p class="q-text" id="qText"></p>
+        <p class="q-select" id="qSelectHint" hidden></p>
+        <fieldset class="options" id="qOptions">
+          <legend class="sr-only" id="qLegend"></legend>
+        </fieldset>
+        <p class="q-credit" id="qCredit" hidden>
+          <a href="https://github.com/utkarsh1agarwal/claude-architect-exam-guide" target="_blank" rel="noopener noreferrer" data-i18n="sourceCredit"></a>
+        </p>
+        <div class="q-actions">
+          <button type="button" class="btn btn-ghost" id="prevBtn" data-i18n="prev"></button>
+          <button type="button" class="btn btn-ghost" id="flagBtn"></button>
+          <button type="button" class="btn btn-primary" id="nextBtn" data-i18n="next"></button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Results screen -->
+    <section class="screen results" id="resultScreen" hidden>
+      <div class="result-head" id="resultHead"></div>
+      <div class="result-breakdown">
+        <section>
+          <h2 data-i18n="byScenario"></h2>
+          <div id="byScenario"></div>
+        </section>
+        <section>
+          <h2 data-i18n="byDomain"></h2>
+          <div id="byDomain"></div>
+        </section>
+      </div>
+      <section class="review">
+        <div class="review-head">
+          <h2 data-i18n="review"></h2>
+          <div class="filters" id="reviewFilters" role="group"></div>
+        </div>
+        <ol class="review-list" id="reviewList"></ol>
+      </section>
+      <div class="result-actions">
+        <button type="button" class="btn btn-ghost" id="printBtn" data-i18n="printResult"></button>
+        <button type="button" class="btn btn-primary" id="newExamBtn" data-i18n="newExam"></button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="confirmDialog" class="dialog">
+    <form method="dialog">
+      <p id="confirmText"></p>
+      <p class="warn" id="confirmWarn"></p>
+      <p><strong id="confirmQuestion" data-i18n="confirmQuestion"></strong></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn btn-ghost" data-i18n="cancel"></button>
+        <button value="confirm" class="btn btn-primary" data-i18n="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <footer class="footer"><p data-i18n="disclaimer"></p></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/contexts.js"></script>
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/bank/support.js"></script>
+  <script src="assets/js/bank/codegen.js"></script>
+  <script src="assets/js/bank/research.js"></script>
+  <script src="assets/js/bank/devprod.js"></script>
+  <script src="assets/js/bank/ci.js"></script>
+  <script src="assets/js/bank/extract.js"></script>
+  <script src="assets/js/bank/community.js"></script>
+  <script src="assets/js/bank/lang/de-1.js"></script>
+  <script src="assets/js/bank/lang/de-2.js"></script>
+  <script src="assets/js/bank/lang/fr-1.js"></script>
+  <script src="assets/js/bank/lang/fr-2.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

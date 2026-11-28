@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulados das certificações Claude</title>
+  <meta name="description" content="Simulados não oficiais das certificações Claude: CCAR-F e CCAR-P disponíveis, em 8 idiomas.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <div>
+        <div class="brand-title" data-i18n="homeTitle"></div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-ghost btn-icon" id="themeToggle" aria-pressed="false"></button>
+      <label class="lang-select">
+        <span class="sr-only" data-i18n="language"></span>
+        <span aria-hidden="true" class="lang-globe">🌐</span>
+        <select id="langSelect"></select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section class="home-hero">
+      <h1 data-i18n="homeTitle"></h1>
+      <p class="lead" data-i18n="homeIntro"></p>
+    </section>
+    <ul class="cert-grid" id="certGrid"></ul>
+  </main>
+
+  <footer class="footer"><p data-i18n="disclaimer"></p></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

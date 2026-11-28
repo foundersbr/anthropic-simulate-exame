@@ -1,0 +1,16 @@
+{
+  "name": "ccar-f-simulado",
+  "version": "1.0.0",
+  "description": "Unofficial CCAR-F (Claude Certified Architect – Foundations) mock exam: 2,472 questions, 8 languages, 120-minute timer.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "validate": "node tools/validate.mjs",
+    "check": "npm run validate && npm test",
+    "serve": "npx --yes http-server@14.1.1 -c-1 -p 8080 ."
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
