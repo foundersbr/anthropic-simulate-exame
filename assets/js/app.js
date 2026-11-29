@@ -8,6 +8,7 @@
   const LANG_KEY = 'ccarf.lang';
   const THEME_KEY = 'ccarf.theme';
   const SOURCE_KEY = C.EXAM.storageKey + '.source';
+  const FORM_KEY = C.EXAM.storageKey + '.form';
   const MINUTE_MS = 60 * 1000;
   const LOW_TIME_MS = 10 * MINUTE_MS;
   const CRITICAL_TIME_MS = 2 * MINUTE_MS;
@@ -28,6 +29,8 @@
   let reviewFilter = 'all';
   let timerId = null;
   let selectedSource = C.EXAM.sources.indexOf(storage.get(SOURCE_KEY)) >= 0 ? storage.get(SOURCE_KEY) : C.EXAM.defaultSource;
+  const FORMS = C.EXAM.forms || [];
+  let selectedForm = (C.examForm(storage.get(FORM_KEY)) || {}).id || null;
 
   /* ---------- i18n helpers ---------- */
   function detectLang() {
@@ -172,7 +175,7 @@
   function renderStart() {
     const stats = C.bankStats();
     const facts = [
-      [t('factQuestions'), fmtNum(C.EXAM.questions)],
+      [t('factQuestions'), fmtNum(selectedForm ? C.examForm(selectedForm).questions : C.EXAM.questions)],
       [t('factTime'), t('factMinutes', { n: fmtNum(C.EXAM.minutes) })],
       C.EXAM.mode === 'domains'
         ? [t('factDomains'), t('factDomainsVal', { n: fmtNum(Object.keys(C.DOMAINS).length) })]
@@ -198,39 +201,65 @@
     showScreen('startScreen');
   }
 
+  /* Localized text from a { lang: text } map (exam profiles carry their own form labels). */
+  function local(map) {
+    return map ? map[lang] || map.en : '';
+  }
+
+  function choiceOption(name, value, checked, title, desc, onChange) {
+    const label = el('label', 'bank-option');
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = name;
+    input.value = value;
+    input.checked = checked;
+    input.addEventListener('change', onChange);
+    const text = el('span', 'bank-text');
+    text.appendChild(el('strong', '', title));
+    text.appendChild(el('span', 'muted', desc));
+    label.appendChild(input);
+    label.appendChild(text);
+    return label;
+  }
+
+  /* Exams with several blueprint versions (CCDV-F) choose the version instead of the bank. */
+  function renderFormChoice(box) {
+    box.querySelector('legend').textContent = local(C.EXAM.formLegend);
+    FORMS.forEach((form) => {
+      box.appendChild(choiceOption('form', form.id, form.id === selectedForm, local(form.label), local(form.desc), () => {
+        selectedForm = form.id;
+        storage.set(FORM_KEY, form.id);
+        renderStart();
+      }));
+    });
+  }
+
   function renderBankChoice(stats) {
     const box = $('bankChoice');
-    box.hidden = C.EXAM.sources.length < 2;
     box.querySelectorAll('.bank-option').forEach((node) => node.remove());
+    if (FORMS.length > 1) {
+      box.hidden = false;
+      renderFormChoice(box);
+      return;
+    }
+    box.hidden = C.EXAM.sources.length < 2;
     const options = [
       ['main', t('bankMain'), t('bankMainDesc', { n: fmtNum(stats.mainQuestions), c: fmtNum(stats.concepts) })],
       ['community', t('bankCommunity'), t('bankCommunityDesc', { n: fmtNum(stats.community) })],
       ['all', t('bankAll'), t('bankAllDesc', { n: fmtNum(stats.mainQuestions + stats.community) })],
     ];
     options.filter(([value]) => C.EXAM.sources.indexOf(value) >= 0).forEach(([value, title, desc]) => {
-      const label = el('label', 'bank-option');
-      const input = document.createElement('input');
-      input.type = 'radio';
-      input.name = 'bank';
-      input.value = value;
-      input.checked = value === selectedSource;
-      input.addEventListener('change', () => {
+      box.appendChild(choiceOption('bank', value, value === selectedSource, title, desc, () => {
         selectedSource = value;
         storage.set(SOURCE_KEY, value);
-      });
-      const text = el('span', 'bank-text');
-      text.appendChild(el('strong', '', title));
-      text.appendChild(el('span', 'muted', desc));
-      label.appendChild(input);
-      label.appendChild(text);
-      box.appendChild(label);
+      }));
     });
   }
 
   /* ---------- Exam ---------- */
   function startExam() {
     const now = Date.now();
-    exam = Object.assign(C.buildExam(undefined, { source: selectedSource }), {
+    exam = Object.assign(C.buildExam(undefined, { source: selectedSource, form: selectedForm }), {
       answers: {},
       flags: {},
       current: 0,

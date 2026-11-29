@@ -8,6 +8,8 @@
  *     t: { <lang>: [situation, option 1, option 2, ..., explanation] } }
  * Main-bank concepts have 4 options, all languages, and may use {items} / {n} placeholders;
  * each is combined with every business context. Community questions are English-only and used as-is.
+ * Standalone profiles (C.EXAM.contexts === false: CCDV-P, CCDV-F, CCAO-F) use main-bank concepts
+ * without business contexts: 4-5 options, optional multiple response, every language required.
  */
 (function (root) {
   'use strict';
@@ -15,6 +17,9 @@
 
   const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
   const MAIN_OPTION_COUNT = 4;
+  const STANDALONE_OPTION_COUNTS = [4, 5];
+  // Standalone explanations are shared across shuffles, so they must not name options by letter.
+  const LETTER_REF_RE = /\(([A-F])\)|\b(?:[Oo]ptions?|[Aa]nswers?|[Cc]hoices?)\s+[A-F]\b|^[A-F][.,:]\s|(?:^|[\s(])[A-F](?:\s*(?:and|or|,)\s*[A-F])+\b/;
   const FALLBACK_LANG = 'en';
   const LETTER_GROUP_RE = /\(([A-F](?:\s*(?:\/|,|and|or)\s*[A-F])*)\)/g;
   const SOURCES = ['main', 'community', 'all'];
@@ -47,6 +52,27 @@
 
   function isCommunity(concept) {
     return concept.src === 'community';
+  }
+
+  /* Standalone profiles have no business contexts. */
+  function isStandalone() {
+    return Boolean(C.EXAM && C.EXAM.contexts === false);
+  }
+
+  /* Languages every question of this profile must have. Default: all interface languages.
+     A profile may ship a smaller set (e.g. ['en']); missing languages render the English text with a notice. */
+  function bankLangs() {
+    if (C.EXAM && Array.isArray(C.EXAM.bankLangs)) return C.EXAM.bankLangs.slice();
+    return C.LANGS.map(function (l) { return l.code; });
+  }
+  C.bankLangs = bankLangs;
+
+  function usesContexts(concept) {
+    return !isCommunity(concept) && !isStandalone();
+  }
+
+  function contextCount() {
+    return isStandalone() ? 1 : (C.CONTEXTS || []).length;
   }
 
   function optionCount(concept) {
@@ -96,7 +122,7 @@
   /* ---------- Statistics ---------- */
   C.bankStats = function bankStats(source) {
     const src = source || 'main';
-    const contexts = C.CONTEXTS.length;
+    const contexts = contextCount();
     const main = C.BANK.filter(function (c) { return !isCommunity(c); }).length;
     const community = C.BANK.length - main;
     const mainQuestions = main * contexts;
@@ -119,16 +145,20 @@
     const options = range(optionCount(concept));
     return {
       cid: concept.id,
-      ctx: isCommunity(concept) ? 0 : Math.floor(rng() * C.CONTEXTS.length),
+      ctx: usesContexts(concept) ? Math.floor(rng() * C.CONTEXTS.length) : 0,
       perm: concept.fixed ? options : shuffled(options, rng),
     };
   }
 
-  /* Number of questions per domain, proportional to the blueprint weights (largest remainder). */
-  C.domainQuota = function domainQuota(total) {
+  /*
+   * Number of questions per domain, proportional to the blueprint weights (largest remainder).
+   * weights: optional { domain: weight } override, e.g. from an exam form.
+   */
+  C.domainQuota = function domainQuota(total, weights) {
     const keys = Object.keys(C.DOMAINS);
-    const weightSum = keys.reduce(function (s, d) { return s + C.DOMAINS[d].weight; }, 0);
-    const raw = keys.map(function (d) { return { d: d, exact: (total * C.DOMAINS[d].weight) / weightSum }; });
+    const weightOf = function (d) { return weights && weights[d] !== undefined ? weights[d] : C.DOMAINS[d].weight; };
+    const weightSum = keys.reduce(function (s, d) { return s + weightOf(d); }, 0);
+    const raw = keys.map(function (d) { return { d: d, exact: (total * weightOf(d)) / weightSum }; });
     raw.forEach(function (r) { r.n = Math.floor(r.exact); });
     let left = total - raw.reduce(function (s, r) { return s + r.n; }, 0);
     raw.slice().sort(function (a, b) { return (b.exact - b.n) - (a.exact - a.n); }).forEach(function (r) {
@@ -139,9 +169,17 @@
     return quota;
   };
 
-  /* Domain-weighted exam (CCAR-P): questions mixed across domains, no scenario draw. */
+  /* Exam form (e.g. a blueprint version): { id, questions, weights }. Defaults to the first form. */
+  C.examForm = function examForm(formId) {
+    const forms = (C.EXAM && C.EXAM.forms) || [];
+    return forms.find(function (f) { return f.id === formId; }) || forms[0] || null;
+  };
+
+  /* Domain-weighted exam (CCAR-P, CCDV, CCAO): questions mixed across domains, no scenario draw. */
   function buildDomainExam(cfg, rng, examSeed) {
-    const quota = C.domainQuota(cfg.questions);
+    const form = C.examForm(cfg.form);
+    const total = form ? form.questions : cfg.questions;
+    const quota = C.domainQuota(total, form ? form.weights : null);
     let items = [];
     Object.keys(quota).forEach(function (d) {
       const pool = C.BANK.filter(function (c) { return String(c.d) === d && inSource(c, cfg.source); });
@@ -149,7 +187,9 @@
       shuffled(pool, rng).slice(0, quota[d]).forEach(function (concept) { items.push(makeItem(concept, rng)); });
     });
     items = shuffled(items, rng);
-    return { seed: examSeed, source: cfg.source, scenarios: [], items: items };
+    const exam = { seed: examSeed, source: cfg.source, scenarios: [], items: items };
+    if (form) exam.form = form.id;
+    return exam;
   }
 
   C.buildExam = function buildExam(seed, config) {
@@ -209,7 +249,7 @@
     const count = optionCount(concept);
     let vars = null;
     let context = null;
-    if (!isCommunity(concept)) {
+    if (usesContexts(concept)) {
       const ctx = C.CONTEXTS[item.ctx];
       const nValue = concept.n ? concept.n[item.ctx % concept.n.length] : 0;
       vars = { items: pickLang(ctx.items, lang), n: new Intl.NumberFormat(localeFor(lang)).format(nValue) };
@@ -220,7 +260,7 @@
     let explanation = fill(texts[texts.length - 1], vars);
     if (concept.remap) explanation = remapLetters(explanation, item.perm);
     return {
-      id: concept.id + (isCommunity(concept) ? '' : '#' + item.ctx),
+      id: concept.id + (usesContexts(concept) ? '#' + item.ctx : ''),
       scenario: concept.s,
       domain: concept.d,
       source: isCommunity(concept) ? 'community' : 'main',
@@ -301,7 +341,7 @@
   /* ---------- Validation ---------- */
   function validateTexts(c, lang, problems) {
     const t = c.t[lang];
-    const usesPlaceholders = !isCommunity(c);
+    const usesPlaceholders = usesContexts(c);
     const count = optionCount(c);
     if (!Array.isArray(t) || t.length !== count + 2) {
       problems.push(c.id + ': language ' + lang + ' must have ' + (count + 2) + ' texts');
@@ -317,6 +357,9 @@
     });
     const opts = t.slice(1, 1 + count);
     if (new Set(opts).size !== count) problems.push(c.id + ' [' + lang + ']: options are not distinct');
+    if (isStandalone() && !isCommunity(c) && LETTER_REF_RE.test(t[t.length - 1])) {
+      problems.push(c.id + ' [' + lang + ']: explanation names an option by letter');
+    }
   }
 
   /* Structural validation of the whole bank; returns a list of problems. */
@@ -336,13 +379,22 @@
       }
       const count = optionCount(c);
       if (count < 2 || count > LETTERS.length) problems.push(c.id + ': invalid option count ' + count);
-      if (!isCommunity(c) && count !== MAIN_OPTION_COUNT) problems.push(c.id + ': main-bank items need ' + MAIN_OPTION_COUNT + ' options');
+      if (usesContexts(c) && count !== MAIN_OPTION_COUNT) problems.push(c.id + ': main-bank items need ' + MAIN_OPTION_COUNT + ' options');
+      if (isStandalone() && !isCommunity(c) && STANDALONE_OPTION_COUNTS.indexOf(count) === -1) {
+        problems.push(c.id + ': standalone items need ' + STANDALONE_OPTION_COUNTS.join(' or ') + ' options');
+      }
+      if (isStandalone() && !isCommunity(c) && correctSet(c).length > 1 && count < 5) {
+        problems.push(c.id + ': multiple-response items need 5 options');
+      }
       const ans = correctSet(c);
       if (!ans.length || new Set(ans).size !== ans.length || ans.some(function (a) { return a < 0 || a >= count; })) {
         problems.push(c.id + ': invalid ans ' + JSON.stringify(ans));
       }
-      const required = isCommunity(c) ? [FALLBACK_LANG] : langs;
-      required.forEach(function (lang) { validateTexts(c, lang, problems); });
+      // Every language the profile promises must be present; any other translation present must still be valid.
+      const required = isCommunity(c) ? [FALLBACK_LANG] : bankLangs();
+      langs.forEach(function (lang) {
+        if (required.indexOf(lang) !== -1 || c.t[lang] !== undefined) validateTexts(c, lang, problems);
+      });
     });
     return problems;
   };

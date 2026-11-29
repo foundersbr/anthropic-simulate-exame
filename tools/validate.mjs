@@ -1,6 +1,6 @@
 // Validates the question bank and prints statistics. Exit code 1 on any problem.
 // Usage: node tools/validate.mjs
-import { loadApp, SCENARIO_FILES } from './load.mjs';
+import { loadApp, SCENARIO_FILES, STANDALONE_PROFILES } from './load.mjs';
 
 const MIN_MAIN_QUESTIONS = 2000;
 // If the correct option is usually the longest, test-takers can guess without knowing the content.
@@ -57,6 +57,45 @@ SCENARIO_FILES.forEach((scenario) => {
       problems.push(`${scenario} [${lang}]: correct option is the longest in ${pct}% of types (max ${MAX_LONGEST_PCT}%)`);
     }
   });
+});
+
+// ---------- Standalone banks (CCDV-P, CCDV-F, CCAO-F): original questions, every language ----------
+const MIN_STANDALONE_QUESTIONS = 200;
+// Each domain must hold at least this many exams' worth of questions, so attempts differ.
+const MIN_EXAMS_PER_DOMAIN = 2;
+
+function lengthBias(P, profile) {
+  const single = P.BANK.filter((c) => !c.ans || c.ans.length === 1);
+  P.LANGS.forEach(({ code }) => {
+    const translated = single.filter((c) => Array.isArray(c.t[code]));
+    if (!translated.length) return;
+    const longest = translated.filter((c) => {
+      const count = c.t[code].length - 2;
+      const lengths = c.t[code].slice(1, 1 + count).map((o) => o.length);
+      return lengths[c.ans ? c.ans[0] : 0] === Math.max(...lengths);
+    }).length;
+    const pct = Math.round((100 * longest) / translated.length);
+    if (pct > MAX_LONGEST_PCT) problems.push(`[${profile}] [${code}]: correct option is the longest in ${pct}% of items (max ${MAX_LONGEST_PCT}%)`);
+  });
+}
+
+STANDALONE_PROFILES.forEach((profile) => {
+  const P = loadApp(profile);
+  P.validateBank().forEach((problem) => problems.push(`[${profile}] ${problem}`));
+  const perDomain = {};
+  P.BANK.forEach((c) => { perDomain[c.d] = (perDomain[c.d] || 0) + 1; });
+  const multi = P.BANK.filter((c) => c.ans && c.ans.length > 1).length;
+  console.log(`\n${P.EXAM.code}: ${P.BANK.length} questions (${multi} multiple-response) in ${P.bankLangs().join(', ')}; per domain ${JSON.stringify(perDomain)}`);
+  if (P.BANK.length < MIN_STANDALONE_QUESTIONS) problems.push(`[${profile}] ${P.BANK.length} questions; at least ${MIN_STANDALONE_QUESTIONS} required`);
+  const forms = P.EXAM.forms || [{ id: 'default', questions: P.EXAM.questions }];
+  forms.forEach((form) => {
+    const quota = P.domainQuota(form.questions, form.weights);
+    Object.keys(quota).forEach((d) => {
+      const need = quota[d] * MIN_EXAMS_PER_DOMAIN;
+      if ((perDomain[d] || 0) < need) problems.push(`[${profile}] form ${form.id}: domain ${d} has ${perDomain[d] || 0} questions; ${need} required`);
+    });
+  });
+  lengthBias(P, profile);
 });
 
 if (problems.length) {

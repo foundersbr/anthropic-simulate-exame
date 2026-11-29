@@ -40,7 +40,7 @@ jobs:
       - name: Prepare site folder
         run: |
           mkdir -p _site
-          cp -r index.html ccar-f.html ccar-p.html assets .nojekyll LICENSE THIRD_PARTY_NOTICES.md _site/
+          cp -r index.html ccar-f.html ccar-p.html ccdv-p.html ccdv-f.html ccao-f.html assets .nojekyll LICENSE THIRD_PARTY_NOTICES.md _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

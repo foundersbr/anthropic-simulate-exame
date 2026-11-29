@@ -1,7 +1,7 @@
 {
-  "name": "ccar-f-simulado",
+  "name": "claude-certification-mock-exams",
   "version": "1.0.0",
-  "description": "Unofficial CCAR-F (Claude Certified Architect – Foundations) mock exam: 2,472 questions, 8 languages, 120-minute timer.",
+  "description": "Unofficial mock exams for the five Claude certifications (CCAO-F, CCDV-F, CCDV-P, CCAR-F, CCAR-P): blueprint-weighted, 120-minute timer, 8 interface languages, static site.",
   "private": true,
   "license": "MIT",
   "scripts": {

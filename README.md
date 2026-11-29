@@ -1,142 +1,100 @@
-# Simulado CCAR-F — Claude Certified Architect – Foundations
+# Claude Certification Mock Exams
 
-Simulado **não oficial** da prova **CCAR-F (Claude Certified Architect – Foundations)**, feito para rodar direto no navegador e ser publicado no **GitHub Pages**.
+Free, **unofficial** practice exams for the five **Claude (Anthropic) certifications**, built as a static website that runs entirely in the browser — no account, no backend, no build step. Pick a certification, sit a timed exam that follows the official blueprint weights, and get a full scored review with explanations at the end.
 
-> 🇺🇸 *Unofficial CCAR-F mock exam: 2,472 scenario-based questions, 8 languages, 120-minute timer, results only at the end. Static site, no build step — see [English summary](#english-summary).*
+**Live site:** https://foundersbr.github.io/anthropic-simulate-exame/
 
-## Certificações
+> 🇧🇷 *Simulados não oficiais das 5 certificações Claude, com interface em 8 idiomas (incluindo português) e questões em português nas provas CCAO-F, CCDV-F e CCDV-P.*
 
-A página inicial (`index.html`) lista as 5 certificações Claude:
+## Certifications covered
 
-| Código | Certificação | Status |
-|---|---|---|
-| CCAO-F | Claude Certified Associate – Foundations | em breve |
-| CCDV-F | Claude Certified Developer – Foundations | em breve |
-| CCDV-P | Claude Certified Developer – Professional | em breve |
-| **CCAR-F** | Claude Certified Architect – Foundations (CCA-F) | `ccar-f.html` — 2.472 questões, 60 por prova, 4 de 6 cenários |
-| **CCAR-P** | Claude Certified Architect – Professional | `ccar-p.html` — 210 questões, 70 por prova, sorteio pelos pesos dos 7 domínios (guia v1.1) |
+| Code | Certification | Page | Question bank | Per exam |
+|---|---|---|---|---|
+| **CCAO-F** | Claude Certified Associate – Foundations | `ccao-f.html` | 202 original questions (EN, PT-BR) | 60, weighted across 7 domains (guide v1.0) |
+| **CCDV-F** | Claude Certified Developer – Foundations | `ccdv-f.html` | 210 original questions (EN, PT-BR) | 53 (current guide, until Dec 6, 2026) or 70 (new version, from Dec 7, 2026), weighted across 8 domains |
+| **CCDV-P** | Claude Certified Developer – Professional | `ccdv-p.html` | 210 original questions (EN, PT-BR) | 70, weighted across 8 domains (guide v1.0) |
+| **CCAR-F** | Claude Certified Architect – Foundations (CCA-F) | `ccar-f.html` | 2,472 questions (8 languages + community bank) | 60, 4 of 6 scenarios |
+| **CCAR-P** | Claude Certified Architect – Professional | `ccar-p.html` | 210 community questions (EN) | 70, weighted across 7 domains (guide v1.1) |
 
-**Sobre “questões reais”:** o conteúdo das provas é confidencial (os candidatos assinam um acordo de confidencialidade) e nenhum material deste projeto vem de provas reais. O banco da CCAR-P são as 210 questões **originais** de Utkarsh Agarwal (MIT), escritas sobre o blueprint oficial v1.1 — por enquanto só em inglês, com a interface nos 8 idiomas. A prova real tem 60 itens pontuados + 10 não pontuados; aqui os 70 contam.
+Every exam: **120 minutes**, passing score **720/1000** (linear estimate), single-answer and **multiple-response** ("select 2") items.
 
-Reimportar: `node tools/import-community.mjs <repo>/professional/mock-exam professional`.
+## Features
 
-## O que o simulado faz
+- **Exam-like experience** — the timer never pauses and submits automatically at zero; you only see right and wrong answers after submitting.
+- **Detailed results** — estimated score, pass/fail, performance per domain (and per scenario on CCAR-F), and a full review with an explanation for every question.
+- **Blueprint-weighted draws** — each attempt samples questions according to the official domain weights, so no two exams are the same.
+- **8 interface languages** — English, Português (Brasil), Español, Français, Deutsch, 中文（简体）, हिन्दी and العربية (RTL), switchable from the top-right menu. Questions that are not yet translated show the English text with a notice.
+- **Progress is saved** — reloading the page keeps your exam in progress.
+- **Comfortable to use** — flag questions for review, jump by number, keyboard shortcuts (A–D / 1–4, ← →), light/dark theme, printable results, mobile layout.
+- **Fair options** — options are shuffled every attempt, and a validator ensures the correct answer is not systematically the longest one, so you cannot pass by guessing from length.
 
-| Recurso | Detalhe |
-|---|---|
-| Formato da prova | 60 questões, **120 minutos**, nota mínima **720/1000**, múltipla escolha e **múltipla resposta** (“selecione 2”) |
-| Cenários | **4 sorteados de 6** a cada prova (15 questões por cenário), como na prova real |
-| Bancos | **Principal:** 2.112 questões (96 tipos × 22 contextos) em 8 idiomas · **Comunidade:** 360 questões em inglês de Utkarsh Agarwal (MIT), com 18 de múltipla resposta · ou **os dois** (2.472) |
-| Resultado | Você **só vê o que acertou ou errou no final**: nota estimada, aprovado/reprovado, desempenho por cenário e por domínio, revisão com explicação |
-| Idiomas | Português (Brasil), English, Español, Français, Deutsch, 中文（简体）, हिन्दी, العربية (RTL), no **seletor no canto superior direito** |
-| Cronômetro | Não pausa; ao zerar, a prova é entregue sozinha. Recarregar a página não perde o progresso |
-| Extras | Marcar questão para revisão, navegação por número, atalhos de teclado (A–D / 1–4, ← →), tema claro/escuro, impressão do resultado, layout para celular |
+## About the questions
 
-### Os 6 cenários e 5 domínios
+Real exam content is confidential (candidates sign an NDA), and **nothing in this project comes from a real exam**.
 
-| Cenário | | Domínio (peso) |
-|---|---|---|
-| Agente de Resolução de Suporte ao Cliente | | D1 Arquitetura Agêntica e Orquestração (27%) |
-| Geração de Código com Claude Code | | D2 Design de Ferramentas e Integração MCP (18%) |
-| Sistema de Pesquisa Multiagente | | D3 Configuração e Fluxos do Claude Code (20%) |
-| Produtividade do Desenvolvedor com Claude | | D4 Engenharia de Prompt e Saída Estruturada (20%) |
-| Claude Code para Integração Contínua | | D5 Gestão de Contexto e Confiabilidade (15%) |
-| Extração de Dados Estruturados | | |
+- **CCAO-F, CCDV-F and CCDV-P** — original questions written for this project against the public exam guides. Available in English and Brazilian Portuguese.
+- **CCAR-F main bank** — 2,112 questions built from 96 original question types × 22 business contexts (bank, hospital, insurer, e-commerce…), in 8 languages.
+- **CCAR-F community bank and CCAR-P** — MIT-licensed questions by Utkarsh Agarwal and contributors, used with attribution (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
-### Como os bancos são formados
+Question counts, time limits and weights can change — always check the official exam guide.
 
-Cada **tipo de questão** (96 no total, 16 por cenário) testa um conceito do guia da prova — por exemplo, “usar hook em vez de prompt para regras que precisam valer 100% das vezes”. Cada tipo é aplicado a **22 contextos de empresa** (banco, hospital, seguradora, e-commerce…), que mudam o texto da situação e alguns números. Na prova, cada tipo aparece no máximo uma vez, e a posição da resposta correta é sorteada.
+## Credits and thanks
 
-O validador também garante que a alternativa correta **não seja sistematicamente a mais longa** (máx. 40% por cenário e idioma), para que não dê para acertar “pelo tamanho”.
+This simulator exists thanks to people who share their knowledge openly with the community. A special thank-you to:
 
-O **banco da comunidade** vem dos 6 simulados Foundations do repositório [claude-architect-exam-guide](https://github.com/utkarsh1agarwal/claude-architect-exam-guide) (MIT, Utkarsh Agarwal), importados com `tools/import-community.mjs`. As questões ficam em inglês (com aviso nos outros idiomas); as alternativas são embaralhadas e as letras citadas entre parênteses nas explicações são remapeadas. Detalhes em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Nils Diekmann ([@KinNeko-De](https://github.com/KinNeko-De))** — for the tips and study materials shared on GitHub.
+- **Ahmed Hasan ([@ahmdhsn-dev](https://github.com/ahmdhsn-dev))** — for the tips and study materials shared on GitHub.
+- **Matthew Purcell** ([LinkedIn](https://www.linkedin.com/in/purcellmatthew)) — for his CCDV-F practice question set and exam insights, which guided the study topics (no questions were copied).
+- **Utkarsh Agarwal and contributors** ([claude-architect-exam-guide](https://github.com/utkarsh1agarwal/claude-architect-exam-guide), MIT) — for the community question banks used in CCAR-F and CCAR-P.
 
-Para reimportar após atualizações do repositório de origem:
+Thank you, friends, for your contributions — the materials and tips you made available here on GitHub made this project possible.
 
-```bash
-node tools/import-community.mjs <caminho>/claude-architect-exam-guide-main/mock-exam
-```
+## Run locally
 
-## Rodar localmente
-
-Não há dependências nem etapa de build.
+No dependencies and no build step.
 
 ```bash
-# opção 1: abrir direto
-#   clique duas vezes em index.html
+# option 1: open index.html directly in the browser
 
-# opção 2: servidor local
+# option 2: local server
 python -m http.server 8080
-# abra http://localhost:8080
+# then open http://localhost:8080
 ```
 
-### Testes e validação (Node.js 20+)
+### Tests and validation (Node.js 20+)
 
 ```bash
-npm run validate   # confere o banco: 6 idiomas completos, placeholders, viés de tamanho, ≥ 2000 questões
-npm test           # testes do motor: sorteio, embaralhamento, pontuação, aprovação
-npm run check      # os dois
+npm run validate   # checks every bank: structure, translations, option-length bias, domain coverage
+npm test           # engine tests: sampling, shuffling, scoring, blueprint versions, pages
+npm run check      # both
 ```
 
-## Publicar no GitHub Pages
+## Deploy to GitHub Pages
 
-1. Crie um repositório no GitHub (ex.: `ccar-f-simulado`) e envie esta pasta:
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "feat: simulado CCAR-F"
-   git remote add origin https://github.com/<seu-usuario>/ccar-f-simulado.git
-   git push -u origin main
-   ```
-2. No repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. O workflow `.github/workflows/pages.yml` roda os testes e publica o site. O endereço fica em
-   `https://<seu-usuario>.github.io/ccar-f-simulado/`.
+1. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to `main`. The workflow `.github/workflows/pages.yml` runs the tests and publishes the site.
 
-## Estrutura
+## Project structure
 
 ```
-index.html                 página única (início, prova, resultado)
-assets/css/style.css       estilos, tema claro/escuro, responsivo, RTL, impressão
-assets/js/i18n.js          textos da interface, nomes de cenários e domínios (8 idiomas)
-assets/js/contexts.js      22 contextos de empresa usados para variar as questões
-assets/js/engine.js        sorteio da prova, renderização, pontuação, validação do banco
-assets/js/bank/*.js        96 tipos de questão (16 por cenário) em 6 idiomas + community.js (360 questões)
-assets/js/bank/lang/       traduções em alemão e francês (de-1/2, fr-1/2)
-assets/js/app.js           interface: telas, cronômetro, persistência, idioma, tema
-tools/validate.mjs         validador do banco
-tools/import-community.mjs importador do banco da comunidade
-tests/engine.test.mjs      testes unitários (node:test)
+index.html                    home page listing the five certifications
+ccao-f.html ccdv-f.html ...   one page per certification
+assets/css/style.css          styles: light/dark theme, responsive, RTL, print
+assets/js/i18n.js             interface texts (8 languages)
+assets/js/exams/<code>.js     exam profiles: format, domains, weights, blueprint versions, bank languages
+assets/js/engine.js           exam sampling, rendering, scoring, bank validation
+assets/js/bank/*.js           question banks (English source)
+assets/js/bank/lang/*.js      translations (CCAR-F de/fr; CCAO-F, CCDV-F, CCDV-P pt)
+assets/js/app.js              UI: screens, timer, persistence, language, theme
+tools/validate.mjs            bank validator
+tools/import-community.mjs    community bank importer
+tests/*.test.mjs              unit tests (node:test)
 ```
 
-### Adicionar um tipo de questão
+### Adding a translation
 
-Em `assets/js/bank/<cenario>.js`, adicione um objeto:
+Create `assets/js/bank/lang/<code>-<lang>.js` with `CCAR.addTranslations('<lang>', { id: [stem, option 1, ..., option N, explanation] })`, add its `<script>` tag to the page, and add the language to `bankLangs` in `assets/js/exams/<code>.js`. The tests check all three.
 
-```js
-{
-  id: 'sup17', d: 2,            // id único e domínio (1–5)
-  n: [10, 20, 30],              // opcional: valores para {n}
-  t: {
-    en: ['situação com {items} e {n}', 'CORRETA', 'errada', 'errada', 'errada', 'explicação'],
-    pt: [ ... ], es: [ ... ], zh: [ ... ], hi: [ ... ], ar: [ ... ],
-    // de e fr ficam em assets/js/bank/lang/*.js (CCAR.addTranslations)
-  },
-}
-```
+## Disclaimer
 
-A alternativa correta é sempre a **segunda posição** do array; o motor embaralha na hora da prova. Rode `npm run check` antes do commit.
-
-## Fontes e aviso
-
-- Formato e tópicos baseados em informações públicas sobre a prova (guia oficial do exame v1.1, resumido no repositório claude-architect-exam-guide) e nos materiais de estudo da pasta original (questões de prática e *The Architect's Playbook*), usados **apenas como referência de conceitos** no banco principal.
-- O banco da comunidade é conteúdo MIT de terceiros, usado com atribuição (ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
-- A nota é uma **estimativa linear** de 100 a 1000; a Anthropic usa escala própria. Número de questões, tempo e pesos podem mudar — confira sempre o guia oficial.
-- **Projeto independente, sem vínculo com a Anthropic nem endosso dela.** “Claude” e “Claude Code” são marcas da Anthropic.
-
-## English summary
-
-Unofficial, static mock exam for the **Claude Certified Architect – Foundations (CCAR-F)** certification.
-60 questions in 120 minutes, 4 of 6 scenarios drawn per attempt, 720/1000 to pass, results shown only after submission (score estimate, per-scenario and per-domain breakdown, full review with explanations).
-The main bank holds 2,112 questions (96 original question types × 22 business contexts) in English, Brazilian Portuguese, Spanish, French, German, Simplified Chinese, Hindi and Arabic (RTL), switchable from the top-right dropdown. An optional community bank adds 360 English questions (18 multiple-response) from Utkarsh Agarwal's MIT-licensed claude-architect-exam-guide.
-Run `npm run check` to validate the bank and run the tests; push to `main` with Pages set to *GitHub Actions* to deploy.
-Not affiliated with or endorsed by Anthropic. Licensed under MIT.
+Independent study project, **not affiliated with or endorsed by Anthropic**. "Claude", "Claude Code" and related marks are trademarks of Anthropic, PBC. Scores are linear estimates; Anthropic uses its own scaled scoring. Licensed under the MIT License.

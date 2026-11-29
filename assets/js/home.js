@@ -7,9 +7,9 @@
 
   /* Question counts are checked by tests/engine.test.mjs against the real banks. */
   const CERTS = [
-    { code: 'CCAO-F', name: 'Claude Certified Associate – Foundations' },
-    { code: 'CCDV-F', name: 'Claude Certified Developer – Foundations' },
-    { code: 'CCDV-P', name: 'Claude Certified Developer – Professional' },
+    { code: 'CCAO-F', name: 'Claude Certified Associate – Foundations', href: 'ccao-f.html', questions: 202, perExam: 60, minutes: 120 },
+    { code: 'CCDV-F', name: 'Claude Certified Developer – Foundations', href: 'ccdv-f.html', questions: 210, perExam: '53–70', minutes: 120 },
+    { code: 'CCDV-P', name: 'Claude Certified Developer – Professional', href: 'ccdv-p.html', questions: 210, perExam: 70, minutes: 120 },
     { code: 'CCAR-F', name: 'Claude Certified Architect – Foundations', aka: 'CCA-F', href: 'ccar-f.html', questions: 2472, perExam: 60, minutes: 120 },
     { code: 'CCAR-P', name: 'Claude Certified Architect – Professional', href: 'ccar-p.html', questions: 210, perExam: 70, minutes: 120 },
   ];
@@ -74,7 +74,8 @@
     li.appendChild(el('h2', 'cert-name', cert.name));
     if (cert.aka) li.appendChild(el('p', 'muted cert-aka', 'aka ' + cert.aka));
     if (available) {
-      li.appendChild(el('p', 'muted', t('homeStats', { n: fmtNum(cert.questions), m: fmtNum(cert.minutes), q: fmtNum(cert.perExam) })));
+      const perExam = typeof cert.perExam === 'number' ? fmtNum(cert.perExam) : cert.perExam;
+      li.appendChild(el('p', 'muted', t('homeStats', { n: fmtNum(cert.questions), m: fmtNum(cert.minutes), q: perExam })));
       const link = el('a', 'btn btn-primary', t('openSim'));
       link.href = cert.href;
       li.appendChild(link);
