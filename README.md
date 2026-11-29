@@ -45,7 +45,7 @@ This simulator exists thanks to people who share their knowledge openly with the
 - **Nils Diekmann ([@KinNeko-De](https://github.com/KinNeko-De))** — for the tips and study materials shared on GitHub.
 - **Ahmed Hasan ([@ahmdhsn-dev](https://github.com/ahmdhsn-dev))** — for the tips and study materials shared on GitHub.
 - **Matthew Purcell** ([LinkedIn](https://www.linkedin.com/in/purcellmatthew)) — for his CCDV-F practice question set and exam insights, which guided the study topics (no questions were copied).
-- **Utkarsh Agarwal and contributors** ([claude-architect-exam-guide](https://github.com/utkarsh1agarwal/claude-architect-exam-guide), MIT) — for the community question banks used in CCAR-F and CCAR-P.
+- **Utkarsh Agarwal ([@utkarsh1agarwal](https://github.com/utkarsh1agarwal)) and contributors** — for the [claude-architect-exam-guide](https://github.com/utkarsh1agarwal/claude-architect-exam-guide) (MIT): its study guide, mock exams and the community question banks used in CCAR-F and CCAR-P.
 
 Thank you, friends, for your contributions — the materials and tips you made available here on GitHub made this project possible.
 
