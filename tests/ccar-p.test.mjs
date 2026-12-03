@@ -10,10 +10,11 @@ const P = loadApp('ccar-p');
 const F = loadApp('ccar-f');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('CCAR-P bank: 210 valid questions across all 7 domains', () => {
+test('CCAR-P bank: 500 valid questions (290 original + 210 community) across all 7 domains', () => {
   const problems = P.validateBank();
   assert.equal(problems.length, 0, problems.join('\n'));
-  assert.equal(P.BANK.length, 210);
+  assert.equal(P.BANK.length, 500);
+  assert.equal(P.BANK.filter((c) => c.src === 'community').length, 210);
   assert.equal(P.EXAM.code, 'CCAR-P');
   assert.equal(Object.keys(P.DOMAINS).length, 7);
   Object.keys(P.DOMAINS).forEach((d) => assert.ok(P.BANK.some((c) => String(c.d) === d), 'empty domain ' + d));

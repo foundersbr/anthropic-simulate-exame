@@ -8,10 +8,10 @@
   /* Question counts are checked by tests/engine.test.mjs against the real banks. */
   const CERTS = [
     { code: 'CCAO-F', name: 'Claude Certified Associate – Foundations', href: 'ccao-f.html', questions: 202, perExam: 60, minutes: 120 },
-    { code: 'CCDV-F', name: 'Claude Certified Developer – Foundations', href: 'ccdv-f.html', questions: 210, perExam: '53–70', minutes: 120 },
+    { code: 'CCDV-F', name: 'Claude Certified Developer – Foundations', href: 'ccdv-f.html', questions: 500, perExam: '53–70', minutes: 120 },
     { code: 'CCDV-P', name: 'Claude Certified Developer – Professional', href: 'ccdv-p.html', questions: 210, perExam: 70, minutes: 120 },
     { code: 'CCAR-F', name: 'Claude Certified Architect – Foundations', aka: 'CCA-F', href: 'ccar-f.html', questions: 500, perExam: 60, minutes: 120 },
-    { code: 'CCAR-P', name: 'Claude Certified Architect – Professional', href: 'ccar-p.html', questions: 210, perExam: 70, minutes: 120 },
+    { code: 'CCAR-P', name: 'Claude Certified Architect – Professional', href: 'ccar-p.html', questions: 500, perExam: 70, minutes: 120 },
   ];
   C.HOME_CERTS = CERTS;
 
