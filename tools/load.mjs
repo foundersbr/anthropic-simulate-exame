@@ -24,7 +24,9 @@ export function scriptFiles(profile = 'ccar-f') {
     return files.filter((file) => existsSync(file));
   }
   if (profile === 'ccar-p') {
-    return ['i18n.js', 'contexts.js', 'exams/ccar-p.js', 'engine.js', 'bank/ccar-p.js'].map((f) => join(JS, f));
+    return ['i18n.js', 'contexts.js', 'exams/ccar-p.js', 'engine.js', 'bank/ccar-p-main.js', 'bank/ccar-p.js']
+      .map((f) => join(JS, f))
+      .filter((file) => existsSync(file));
   }
   if (profile === 'home') return ['i18n.js', 'home.js'].map((f) => join(JS, f));
   const files = ['i18n.js', 'contexts.js', 'engine.js'].map((f) => join(JS, f));

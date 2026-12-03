@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { selectCommunitySubset } from './community-subset.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PROFILES = {
@@ -143,7 +144,9 @@ if (!mockDir) {
   console.error('Usage: node tools/import-community.mjs <mock-exam directory>');
   process.exit(1);
 }
-const concepts = build(mockDir);
+// CCAR-F keeps a balanced 116-question subset (see tools/community-subset.mjs); CCAR-P keeps everything.
+const parsed = build(mockDir);
+const concepts = PROFILE.out === 'community.js' ? selectCommunitySubset(parsed) : parsed;
 writeFileSync(OUT, serialize(concepts), 'utf8');
 const multi = concepts.filter((c) => c.ans && c.ans.length > 1).length;
 const fixed = concepts.filter((c) => c.fixed).length;

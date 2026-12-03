@@ -401,6 +401,46 @@ code {
 .review-expl { font-size: .9rem; background: var(--surface-2); border-radius: var(--radius-sm); padding: .7rem .9rem; margin-top: .6rem; }
 .result-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; margin-top: 1.25rem; }
 
+/* ---------- Flashcards ---------- */
+.flash { max-width: 820px; margin: 0 auto; }
+.flash-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.flash-head h1 { margin-bottom: .25rem; }
+.flash-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+.flash-select {
+  font: inherit; font-size: .92rem; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: .55rem .7rem; min-height: 44px; max-width: 100%;
+}
+.flash-check { display: inline-flex; align-items: center; gap: .45rem; font-size: .92rem; cursor: pointer; min-height: 44px; }
+.flash-check input { accent-color: var(--accent); width: 18px; height: 18px; }
+.flash-stats { display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; color: var(--muted); margin-bottom: .35rem; font-variant-numeric: tabular-nums; }
+.flash .bar { margin-bottom: 1.25rem; }
+.flash-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: var(--shadow-lg); min-height: 260px;
+  display: flex; flex-direction: column;
+  transition: border-color var(--dur) var(--ease);
+}
+.flash-card.is-known { border-color: color-mix(in srgb, var(--ok) 45%, var(--border)); }
+.flash-card.is-flipped { border-color: var(--accent); }
+.flash-front { margin-bottom: 0; }
+.flash-back { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-strong); }
+.flash-label { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 .4rem; }
+.flash-answers { margin: 0 0 1rem; padding-inline-start: 1.1rem; font-weight: 600; color: var(--ok); }
+.flash-answers li + li { margin-top: .35rem; }
+.flash-expl { background: var(--surface-2); border-radius: var(--radius-sm); padding: .8rem 1rem; margin: 0; font-size: .95rem; }
+.flash-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.25rem; }
+.flash-know { color: var(--ok); border-color: var(--ok); }
+.flash-know:hover:not(:disabled) { background: var(--ok-soft); }
+.flash-again { color: var(--accent-ink); border-color: var(--accent); }
+.flash-again:hover:not(:disabled) { background: var(--accent-soft); }
+.flash-empty { text-align: center; padding: 3rem 1rem; font-family: var(--font-display); font-size: 1.3rem; }
+.flash-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1.5rem; }
+.flash-hint { margin: 0; font-size: .82rem; }
+@media (max-width: 600px) {
+  .flash-head { flex-direction: column; }
+  .flash-actions .btn { flex: 1 1 40%; }
+}
+
 /* ---------- Dialog & toast ---------- */
 .dialog {
   border: 1px solid var(--border); border-radius: var(--radius);

@@ -169,7 +169,7 @@
 
   /* ---------- Screens ---------- */
   function showScreen(name) {
-    ['startScreen', 'examScreen', 'resultScreen'].forEach((id) => { $(id).hidden = id !== name; });
+    ['startScreen', 'examScreen', 'resultScreen', 'flashScreen'].forEach((id) => { if ($(id)) $(id).hidden = id !== name; });
     $('timer').hidden = name !== 'examScreen';
     window.scrollTo(0, 0);
   }
@@ -580,7 +580,8 @@
   /* ---------- Routing ---------- */
   function renderCurrent() {
     renderStatic();
-    if (exam && exam.finishedAt) renderResults();
+    if (C.FLASH && C.FLASH.isOpen()) C.FLASH.render();
+    else if (exam && exam.finishedAt) renderResults();
     else if (isInProgress() && !$('examScreen').hidden) openExam();
     else renderStart();
   }
@@ -645,6 +646,19 @@
     });
     document.addEventListener('keydown', onKeydown);
   }
+
+  /* Small surface shared with optional modules (flashcards.js). */
+  C.APP = {
+    t: t,
+    lang: () => lang,
+    el: el,
+    fmtNum: fmtNum,
+    setRichText: setRichText,
+    showScreen: showScreen,
+    backToStart: () => (exam && exam.finishedAt ? renderResults() : renderStart()),
+    storage: storage,
+    source: () => selectedSource,
+  };
 
   /* ---------- Boot ---------- */
   function boot() {

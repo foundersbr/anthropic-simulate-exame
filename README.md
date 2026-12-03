@@ -13,7 +13,7 @@ Free, **unofficial** practice exams for the five **Claude (Anthropic) certificat
 | **CCAO-F** | Claude Certified Associate – Foundations | `ccao-f.html` | 202 original questions (EN, PT-BR) | 60, weighted across 7 domains (guide v1.0) |
 | **CCDV-F** | Claude Certified Developer – Foundations | `ccdv-f.html` | 210 original questions (EN, PT-BR) | 53 (current guide, until Dec 6, 2026) or 70 (new version, from Dec 7, 2026), weighted across 8 domains |
 | **CCDV-P** | Claude Certified Developer – Professional | `ccdv-p.html` | 210 original questions (EN, PT-BR) | 70, weighted across 8 domains (guide v1.0) |
-| **CCAR-F** | Claude Certified Architect – Foundations (CCA-F) | `ccar-f.html` | 2,472 questions (8 languages + community bank) | 60, 4 of 6 scenarios |
+| **CCAR-F** | Claude Certified Architect – Foundations (CCA-F) | `ccar-f.html` | 500 questions (8 languages + community bank) | 60, 4 of 6 scenarios |
 | **CCAR-P** | Claude Certified Architect – Professional | `ccar-p.html` | 210 community questions (EN) | 70, weighted across 7 domains (guide v1.1) |
 
 Every exam: **120 minutes**, passing score **720/1000** (linear estimate), single-answer and **multiple-response** ("select 2") items.
@@ -33,7 +33,7 @@ Every exam: **120 minutes**, passing score **720/1000** (linear estimate), singl
 Real exam content is confidential (candidates sign an NDA), and **nothing in this project comes from a real exam**.
 
 - **CCAO-F, CCDV-F and CCDV-P** — original questions written for this project against the public exam guides. Available in English and Brazilian Portuguese.
-- **CCAR-F main bank** — 2,112 questions built from 96 original question types × 22 business contexts (bank, hospital, insurer, e-commerce…), in 8 languages.
+- **CCAR-F main bank** — 384 questions built from 96 original question types × 4 business contexts (bank, hospital, e-commerce, insurer), in 8 languages.
 - **CCAR-F community bank and CCAR-P** — MIT-licensed questions by Utkarsh Agarwal and contributors, used with attribution (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 Question counts, time limits and weights can change — always check the official exam guide.
@@ -48,6 +48,18 @@ This simulator exists thanks to people who share their knowledge openly with the
 - **Utkarsh Agarwal ([@utkarsh1agarwal](https://github.com/utkarsh1agarwal)) and contributors** — for the [claude-architect-exam-guide](https://github.com/utkarsh1agarwal/claude-architect-exam-guide) (MIT): its study guide, mock exams and the community question banks used in CCAR-F and CCAR-P.
 
 Thank you, friends, for your contributions — the materials and tips you made available here on GitHub made this project possible.
+
+## 👋 About the author
+
+Hi, my name is **Kelvin**. I started this project to help people who struggle to prepare for the **Claude certifications** (CCAO-F, CCDV-F, CCDV-P, CCAR-F and CCAR-P). I have already earned my first SAP certification, and I built this simulator so anyone can practise for the Claude exams for free.
+
+**Want to support me?** I don't need money. What I need is an **opportunity** to move abroad from Brazil and keep growing my knowledge.
+
+I'm looking for **SAP Basis** or **Junior AI Engineer** roles in Europe: **Portugal, France, Spain, Switzerland, Germany, Italy and Austria**.
+
+Unfortunately I don't hold European citizenship, so the company would most likely need to sponsor my visa, but I guarantee a return on that investment. Growth opportunities in Brazil are limited.
+
+If you'd like to help, **please refer me at your company**. It would mean a lot to me!
 
 ## Run locally
 

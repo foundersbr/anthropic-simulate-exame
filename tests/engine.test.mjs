@@ -7,9 +7,10 @@ const C = loadApp();
 const LANGS = C.LANGS.map((l) => l.code);
 const PLACEHOLDER = /\{(items|n)\}/;
 
-test('bank has more than 2000 questions and no structural problems', () => {
-  const stats = C.bankStats();
-  assert.ok(stats.questions > 2000, `only ${stats.questions} questions`);
+test('bank has exactly 500 questions (384 main + 116 community) and no structural problems', () => {
+  const stats = C.bankStats('all');
+  assert.equal(stats.questions, 500);
+  assert.equal(stats.mainQuestions, 384);
   assert.equal(stats.scenarios, 6);
   // validateBank runs inside the VM realm, so compare contents rather than array identity.
   const problems = C.validateBank();
@@ -101,9 +102,9 @@ test('passing threshold: 42/60 passes, 41/60 fails', () => {
   assert.ok(C.scaledScore(41, 60) < C.EXAM.passScore);
 });
 
-test('community bank: 360 English questions, exam draws only community items', () => {
-  assert.equal(C.bankStats('community').questions, 360);
-  assert.equal(C.bankStats('all').questions, C.bankStats('main').questions + 360);
+test('community bank: 116 English questions, exam draws only community items', () => {
+  assert.equal(C.bankStats('community').questions, 116);
+  assert.equal(C.bankStats('all').questions, C.bankStats('main').questions + 116);
   const exam = C.buildExam(31, { source: 'community' });
   assert.equal(exam.items.length, 60);
   exam.items.forEach((i) => assert.equal(C.conceptById(i.cid).src, 'community'));
@@ -111,8 +112,8 @@ test('community bank: 360 English questions, exam draws only community items', (
   assert.equal(new Set(mixed.items.map((i) => i.cid)).size, 60);
 });
 
-test('community questions fall back to English and keep literal braces', () => {
-  const concept = C.conceptById('ug4-45');
+test('community questions fall back to English', () => {
+  const concept = C.BANK.find((c) => c.src === 'community');
   const q = C.renderItem({ cid: concept.id, ctx: 0, perm: [0, 1, 2, 3] }, 'pt');
   assert.ok(q.fallback);
   assert.equal(q.context, null);
@@ -120,8 +121,9 @@ test('community questions fall back to English and keep literal braces', () => {
 });
 
 test('multiple-response: both correct options are required', () => {
-  const concept = C.BANK.find((c) => c.ans && c.ans.length === 2 && !c.fixed);
-  const item = { cid: concept.id, ctx: 0, perm: [3, 2, 1, 0] };
+  const concept = C.BANK.find((c) => c.ans && c.ans.length === 2);
+  // Fixed-order items always show options in source order.
+  const item = { cid: concept.id, ctx: 0, perm: concept.fixed ? [0, 1, 2, 3] : [3, 2, 1, 0] };
   const q = C.renderItem(item, 'en');
   assert.equal(q.multi, 2);
   const shown = q.correctIndices;

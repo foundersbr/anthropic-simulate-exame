@@ -10,8 +10,9 @@
 
   C.EXAM = {
     code: 'CCAR-P', name: 'Claude Certified Architect – Professional', fee: 175,
-    mode: 'domains', questions: 70, minutes: 120, passScore: 720,
-    sources: ['community'], defaultSource: 'community', storageKey: 'ccarp',
+    mode: 'domains', contexts: false, questions: 70, minutes: 120, passScore: 720,
+    // 'all' mixes the original bank (bank/ccar-p-main.js) with the community bank (bank/ccar-p.js).
+    sources: ['all', 'community'], defaultSource: 'all', storageKey: 'ccarp', bankLangs: ['en'],
   };
 
   C.SCENARIOS = {};

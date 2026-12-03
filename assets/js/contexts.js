@@ -90,4 +90,9 @@
     ctx.org.fr = row[2];
     ctx.items.fr = row[3];
   });
+
+  // CCAR-F keeps 500 questions: 96 question types x 4 contexts (384) + 116 community questions.
+  // The full list above stays as a pool; only the first CONTEXTS_IN_USE organizations are used.
+  const CONTEXTS_IN_USE = 4;
+  C.CONTEXTS = C.CONTEXTS.slice(0, CONTEXTS_IN_USE);
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -50,6 +50,7 @@
           <button type="button" class="btn btn-primary btn-lg" id="startBtn" data-i18n="start"></button>
           <button type="button" class="btn btn-primary btn-lg" id="resumeBtn" data-i18n="resume" hidden></button>
           <button type="button" class="btn btn-ghost" id="discardBtn" data-i18n="discard" hidden></button>
+          <button type="button" class="btn btn-ghost btn-lg" id="flashBtn">Flashcards</button>
         </div>
       </div>
     </section>
@@ -94,6 +95,9 @@
         </div>
       </article>
     </section>
+
+    <!-- Flashcards screen (built by flashcards.js) -->
+    <section class="screen flash" id="flashScreen" hidden></section>
 
     <!-- Results screen -->
     <section class="screen results" id="resultScreen" hidden>
@@ -142,7 +146,9 @@
   <script src="assets/js/contexts.js"></script>
   <script src="assets/js/exams/ccar-p.js"></script>
   <script src="assets/js/engine.js"></script>
+  <script src="assets/js/bank/ccar-p-main.js"></script>
   <script src="assets/js/bank/ccar-p.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/flashcards.js"></script>
 </body>
 </html>

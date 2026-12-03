@@ -2,7 +2,7 @@
 // Usage: node tools/validate.mjs
 import { loadApp, SCENARIO_FILES, STANDALONE_PROFILES } from './load.mjs';
 
-const MIN_MAIN_QUESTIONS = 2000;
+const MIN_MAIN_QUESTIONS = 384;
 // If the correct option is usually the longest, test-takers can guess without knowing the content.
 // With 4 options, chance level is 25%.
 const MAX_LONGEST_PCT = 40;
