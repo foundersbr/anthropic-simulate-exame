@@ -12,7 +12,7 @@ Free, **unofficial** practice exams for the five **Claude (Anthropic) certificat
 |---|---|---|---|---|
 | **CCAO-F** | Claude Certified Associate – Foundations | `ccao-f.html` | 202 original questions (EN, PT-BR) | 60, weighted across 7 domains (guide v1.0) |
 | **CCDV-F** | Claude Certified Developer – Foundations | `ccdv-f.html` | 500 original questions (EN, PT-BR) | 53 (current guide, until Dec 6, 2026) or 70 (new version, from Dec 7, 2026), weighted across 8 domains |
-| **CCDV-P** | Claude Certified Developer – Professional | `ccdv-p.html` | 210 original questions (EN, PT-BR) | 70, weighted across 8 domains (guide v1.0) |
+| **CCDV-P** | Claude Certified Developer – Professional | `ccdv-p.html` | 500 original questions (EN, PT-BR) | 70, weighted across 8 domains (guide v1.0) |
 | **CCAR-F** | Claude Certified Architect – Foundations (CCA-F) | `ccar-f.html` | 500 questions (8 languages + community bank) | 60, 4 of 6 scenarios |
 | **CCAR-P** | Claude Certified Architect – Professional | `ccar-p.html` | 500 questions: 290 original + 210 community (EN) | 70, weighted across 7 domains (guide v1.1) |
 
